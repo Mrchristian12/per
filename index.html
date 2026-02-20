@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Interdit 🔥</title>
+<style>
+body{
+  margin:0;
+  font-family:'Segoe UI',sans-serif;
+  background:radial-gradient(circle at center,#2b002b,#000000);
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  flex-direction:column;
+  color:white;
+  text-align:center;
+  overflow:hidden;
+  transition:background 1s;
+}
+
+#content {
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+}
+
+h1{
+  font-size:28px;
+  margin-bottom:20px;
+}
+
+p{
+  max-width:450px;
+  font-size:18px;
+  line-height:1.6;
+  opacity:0;
+  animation:fadeIn 2s forwards;
+}
+
+input{
+  padding:10px;
+  border-radius:10px;
+  border:none;
+  margin-top:20px;
+  font-size:16px;
+  width:250px;
+}
+
+button{
+  padding:15px 30px;
+  border:none;
+  border-radius:30px;
+  background:#ff0055;
+  color:white;
+  font-size:16px;
+  cursor:pointer;
+  margin-top:25px;
+  transition:0.3s;
+}
+
+button:hover{
+  transform:scale(1.1);
+  background:#ff2e88;
+}
+
+ul{
+  list-style:none;
+  padding:0;
+  margin-top:20px;
+}
+
+li{
+  margin:10px 0;
+}
+
+a{
+  color:#ff2e88;
+  text-decoration:none;
+}
+
+@keyframes fadeIn{
+  to{opacity:1;}
+}
+
+.heartbeat{
+  animation:beat 1.2s infinite;
+}
+
+@keyframes beat{
+  0%{transform:scale(1);}
+  50%{transform:scale(1.05);}
+  100%{transform:scale(1);}
+}
+
+@keyframes heart{
+  0%{transform:scale(1) rotate(0deg);}
+  50%{transform:scale(1.3) rotate(10deg);}
+  100%{transform:scale(1) rotate(0deg);}
+}
+
+.heart{
+  position:fixed;
+  font-size:50px;
+  animation:heart 1s ease forwards;
+  pointer-events:none;
+}
+
+.frisson{
+  display:inline-block;
+  animation:frisson 0.15s infinite alternate;
+}
+
+@keyframes frisson{
+  0%{transform:translateY(0px);}
+  50%{transform:translateY(-3px);}
+  100%{transform:translateY(0px);}
+}
+</style>
+</head>
+<body>
+
+<audio id="sound1" src="https://www.soundjay.com/button/sounds/button-16.mp3"></audio>
+<audio id="sound2" src="https://www.soundjay.com/button/sounds/button-09.mp3"></audio>
+
+<div id="content">
+  <h1 class="heartbeat">Ne clique pas si tu n’es pas prête, Sara… je suis un pervers 😈</h1>
+  <button onclick="next()">Je prends le risque 🔥</button>
+</div>
+
+<script>
+let step = 0;
+
+function createHeart(x, y){
+  let heart = document.createElement("div");
+  heart.innerHTML = "💖";
+  heart.className = "heart";
+  heart.style.left = x + "px";
+  heart.style.top = y + "px";
+  document.body.appendChild(heart);
+  setTimeout(()=>heart.remove(),1200);
+}
+
+function frissonText(el){
+  el.classList.add("frisson");
+  setTimeout(()=>el.classList.remove("frisson"),1500);
+}
+
+function next(){
+  step++;
+  let bgColors = ["#2b002b","#3a001a","#4b0020","#5c0026","#70002f"];
+  document.body.style.background = `radial-gradient(circle at center,${bgColors[step-1]},#000000)`;
+
+  document.getElementById("sound1").play();
+
+  const content = document.getElementById("content");
+
+  if(step == 1){
+    content.innerHTML = `
+      <h1 id="txt">Ferme les yeux une seconde, Sara…ah j oublie, on est tous pervers</h1>
+      <p>Imagine-moi juste derrière toi… Mon souffle effleurant doucement ta nuque…</p>
+      <button onclick="next()">Continue…</button>
+    `;
+    frissonText(document.getElementById("txt"));
+  }
+  else if(step == 2){
+    content.innerHTML = `
+      <h1 id="txt">Ne bouge pas…</h1>
+      <p>Mes doigts glissent lentement le long de ton bras… Jusqu’à ce que ta peau frissonne sous moi… ah e t imagine entrain d avoir l orgasme</p>
+      <button onclick="next()">Encore…</button>
+    `;
+    frissonText(document.getElementById("txt"));
+  }
+  else if(step == 3){
+    content.innerHTML = `
+      <h1 id="txt">Regarde-moi, Sara…</h1>
+      <p>Mes lèvres s’approchent… Juste assez pour que tu sentes la chaleur… Mais pas encore assez pour te toucher…</p>
+      <button onclick="next()">Ne t’arrête pas…</button>
+    `;
+    frissonText(document.getElementById("txt"));
+  }
+  else if(step == 4){
+    content.innerHTML = `
+      <h1 id="txt">Et là…</h1>
+      <p>Ce moment suspendu… Où ton cœur bat plus vite… Et où tu attends que je t’embrasse…</p>
+      <button onclick="nextStep()">Alors embrasse-moi… 💋</button>
+    `;
+    frissonText(document.getElementById("txt"));
+  }
+}
+
+// Section fantasme + vidéos (WhatsApp après)
+function nextStep(){
+  const content = document.getElementById("content");
+  content.innerHTML = `
+    <h1 id="txt">💭 Petite confidence…</h1>
+    <p style="max-width:400px; margin:0 auto; font-size:18px; opacity:0.9;">
+      Sara mon amor… je vais t’avouer un de mes fantasmes 😏  
+      J’ai envie que tu me fasses plaisir, que tu explores doucement… ma bite  
+      Juste un petit moment par moment pour me faire frissonner 💖🔥
+    </p>
+    <p style="max-width:400px; margin:20px auto; font-size:16px; opacity:0.8;">
+Et ensemble, nos secrets vont s’enlacer…
+Avant de cliquer sur le lien, rassure toi que ton volume est reduite et tu es la seule a regarder.🔞 je suis ta pervers, je te rappelle
+    </p>
+
+    <ul style="animation:fadeIn 1s;">
+      <li><a href="https://fr.xvideos.com/video.fcoeuh8b00/passion-hd_-_harley_dean_fait_plaisir_a_son_homme_en_devorant_sa_bite_dure" target="_blank">💋 Vidéo 1</a></li>
+      <li><a href="https://fr.xvideos.com/video.uvlebhk601e/mia_khalifa_-_bain_moussant_et_douche_avec_mon_ami_sean_lawless_sous-titres_espagnols_" target="_blank">🔥 Vidéo 2</a></li>
+      <li><a href="https://fr.xvideos.com/video.fcoeuh8b00/passion-hd_-_harley_dean_fait_plaisir_a_son_homme_en_devorant_sa_bite_dure" target="_blank">😈 Vidéo 3</a></li>
+    </ul>
+
+    <button onclick="showWhatsApp()">Réponds-moi sur WhatsApp 💌</button>
+  `;
+  frissonText(document.getElementById("txt"));
+}
+
+// Affichage final WhatsApp
+function showWhatsApp(){
+  const content = document.getElementById("content");
+  content.innerHTML = `
+    <h1 id="txt">Écris-moi, Sara… 😈</h1>
+    <p style="max-width:400px; margin:0 auto; font-size:16px; opacity:0.9;">
+      Ta réponse me reviendra directement sur WhatsApp 😉
+    </p>
+    <input type="text" id="reply" placeholder="Ta réponse..." />
+    <button onclick="sendWhatsApp()">Envoyer 💌</button>
+  `;
+  frissonText(document.getElementById("txt"));
+}
+
+function sendWhatsApp(){
+  let reply = document.getElementById("reply").value.trim();
+  if(reply === ""){
+    alert("Écris quelque chose 😏");
+    return;
+  }
+
+  let phone = "22891484125"; // Remplacer par ton numéro
+  let text = encodeURIComponent(`Sara: ${reply}`);
+  window.open(`https://wa.me/${phone}?text=${text}`, "_blank");
+
+  document.getElementById("sound2").play();
+
+  for(let i=0;i<8;i++){
+    createHeart(Math.random()*window.innerWidth, Math.random()*window.innerHeight);
+  }
+
+  const content = document.getElementById("content");
+  content.innerHTML = `
+    <h1 id="txt">Je savais que tu répondrais… 😈</h1>
+    <p>Ta réponse sera entre nous 💖</p>
+    <p>Maintenant imagine que je sois juste à côté 😏🔥</p>
+  `;
+  frissonText(document.getElementById("txt"));
+}
+</script>
+</body>
+</html>
